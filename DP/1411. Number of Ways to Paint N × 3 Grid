@@ -1,0 +1,30 @@
+class Solution {
+// take observation and drive formula and then apply dp to it.
+public:
+long long mod=1e9+7;
+long long dfsl(long long x, int n,vector<vector<long long> >&dp)
+{
+    if(n==1)
+    return  5;
+    if(dp[n][0]!=-1)return dp[n][0];
+    return dp[n][0]=(3*dfsl(5,n-1,dp)%mod+2*dfsr(4,n-1,dp)%mod)%mod;
+}
+long long dfsr(long long x, int n,vector<vector<long long> >&dp)
+{
+    if(n==1)
+    return  4;
+    if(dp[n][1]!=-1)return dp[n][1];
+    return dp[n][1]=(2*dfsl(5,n-1,dp)%mod+2*dfsr(4,n-1,dp)%mod)%mod;
+}
+    int numOfWays(int n) {
+        // long long ans=12;
+        if(n==1)return 12;
+        long long mod=1e9+7;
+        long long left =6, right=6;
+        vector<vector<long long> >dp(n, vector<long long int >(2,-1));
+        left*=dfsl((long long )5,n-1,dp);
+        right*=dfsr((long long )4,n-1,dp);
+        return (left%mod+right%mod)%mod;
+        // return 6*23+6*18;
+    }
+};
