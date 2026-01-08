@@ -1,0 +1,46 @@
+class Solution {
+public:
+// so try to think the asnwer for each possible index for nums1 and nums2 and what is the optimal think to do weather to take 
+// a pair skip it etc.
+    int maxDotProduct(vector<int>& nums1, vector<int>& nums2) {
+        int n=nums1.size();
+        int m =nums2.size();
+        vector<vector<int >>dp(n, 
+        vector<int >(m,0));
+        int x=INT_MIN;
+        int ans=INT_MIN;
+        for(int i=m-1;i>=0;i--)
+        {
+            int temp=nums1[n-1]*nums2[i];
+            
+            dp[n-1][i]=max(temp,x);
+            x=dp[n-1][i];
+            ans=max(ans,x);
+            // cout<<x<<" ";
+        }
+        // cout<<endl;
+        for(int i=n-2;i>=0;i--)
+        {
+            int q=nums1[i];
+            for(int j=m-1;j>=0;j--)
+            {
+                if(j==m-1)
+                {
+                    int temp=nums1[i]*nums2[j];
+                    cout<<temp<<" ";
+                    dp[i][j]=max(temp,dp[i+1][j]);
+                    ans=max(ans,dp[i][j]);
+                    continue;
+                }
+                int temp=nums1[i]*nums2[j]+dp[i+1][j+1];
+                // cout<<temp<<" ";
+                temp=max(temp,(nums1[i]*nums2[j]));
+                dp[i][j]=max(temp,max(dp[i+1][j],dp[i][j+1]));
+                ans=max(ans,dp[i][j]);
+                // cout<<dp[i][j]<<" ";
+            }
+            // cout<<endl;
+        }
+        return ans;
+    }
+};
